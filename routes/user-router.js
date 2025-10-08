@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const { createUser } = require("../controller/user-controller");
+const { createUser, loginUser } = require("../controller/user-controller");
 
 router.post("/", async (req, res) => {
   try {
@@ -17,5 +17,28 @@ router.post("/", async (req, res) => {
     });
   }
 });
+
+
+//login 
+router.post("/login", async (req,res) => {
+    try {
+        const loginStatus= await loginUser(req.body)
+
+        if(loginStatus) {
+        res.json({
+            message: "Success",
+            payload: "Login Successful"
+        })
+        } else {
+            // throwinng a custom error, saying tht loginStatus is false meaning
+            //login failed, gets propagated to the catch block
+            throw "login failed :/ "
+        }
+    } catch (error) {
+         res.json({
+        message: "failure",
+        payload: error.message
+    })}
+})
 
 module.exports= router;
