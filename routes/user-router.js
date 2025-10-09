@@ -22,18 +22,23 @@ router.post("/", async (req, res) => {
 //login 
 router.post("/login", async (req,res) => {
     try {
-        const loginStatus= await loginUser(req.body)
+        // const loginStatus= await loginUser(req.body)
 
-        if(loginStatus) {
+        // if(loginStatus) {
+        // res.json({
+        //     message: "Success",
+        //     payload: "Login Successful"
+        // })
+        // } else {
+        //     // throwinng a custom error, saying tht loginStatus is false meaning
+        //     //login failed, gets propagated to the catch block
+        //     throw "login failed :/ "
+        // }
+        const token= await loginUser(req.body);
         res.json({
-            message: "Success",
-            payload: "Login Successful"
+          message: "Success!",
+          payload: token
         })
-        } else {
-            // throwinng a custom error, saying tht loginStatus is false meaning
-            //login failed, gets propagated to the catch block
-            throw "login failed :/ "
-        }
     } catch (error) {
          res.json({
         message: "failure",
